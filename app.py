@@ -5,11 +5,13 @@ from flask import Flask, render_template, request, redirect, url_for, session
 import mysql.connector
 
 app = Flask(__name__)
+# Set a unique, strong FLASK_SECRET_KEY in your local environment.
 app.secret_key = os.environ["FLASK_SECRET_KEY"]
 
 # Connect to the MySQL database
 mydb = mysql.connector.connect(
     host="localhost",
+    # Configure DB_USER and DB_PASSWORD in your local environment.
     user=os.environ["DB_USER"],
     password=os.environ["DB_PASSWORD"],
     database="community"
