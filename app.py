@@ -1,14 +1,17 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 from flask import Flask, render_template, request, redirect, url_for, session
 import mysql.connector
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key'
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
 
 # Connect to the MySQL database
 mydb = mysql.connector.connect(
     host="localhost",
-    user="Manasvi",
-    password="***REDACTED***",
+    user=os.environ["DB_USER"],
+    password=os.environ["DB_PASSWORD"],
     database="community"
 )
 
